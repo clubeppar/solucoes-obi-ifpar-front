@@ -1,25 +1,31 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { GoSidebarExpand } from "react-icons/go";
 import { FaCode } from "react-icons/fa6";
 import { IoIosWarning } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
 
-import { useFetch } from "@hooks";
+import { useNavTree } from "@hooks";
 
-import { SearchFilter, ItemSideBar } from "@feats/problemsFeat";
+import {
+  SearchFilter,
+  ItemSideBar,
+  filterTree,
+  hasActiveFilters,
+  isUniqueLevel,
+  getLevelLabel,
+  getPhaseLabel,
+} from "@feats/problemsFeat";
 
-export function ProblemsSidebar({
-  selection,
-  setSelection,
-  onQuestionSelect,
-  activeQuestion,
-}) {
-  const { get } = useFetch();
+const capitalize = (str) =>
+  str ? String(str).charAt(0).toUpperCase() + String(str).slice(1) : str;
 
-  const [search, setSearch] = useState(null);
-  const [data, setData] = useState(null);
+const lower = (value) => String(value ?? "").toLowerCase();
+
+export function ProblemsSidebar({ onQuestionSelect, activeQuestion }) {
+  const { tree, error, refresh } = useNavTree();
+
   const [collapsed, setCollapsed] = useState(false);
   const [smallSearchOpen, setSmallSearchOpen] = useState(false);
 
@@ -30,20 +36,38 @@ export function ProblemsSidebar({
     level: "",
   });
 
-  const visibleYears = data?.filter((year) => {
-    if (!search) return true;
-    return Object.prototype.hasOwnProperty.call(search, year);
-  });
+  // the whole tree is already here: searching is just filtering it
+  const visibleTree = useMemo(() => filterTree(tree, filters), [tree, filters]);
+  const searching = hasActiveFilters(filters);
+  // with a search active every branch starts open; changing the search
+  // remounts the tree so the branches follow the new result
+  const treeKey = searching ? JSON.stringify(filters) : "all";
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await get("/nav/years");
-      const orderedData = data?.anos?.reverse();
-      setData(orderedData);
-    }
+  const isActive = (year, phase, level, name) =>
+    lower(activeQuestion?.year) === lower(year) &&
+    lower(activeQuestion?.phase) === lower(phase) &&
+    lower(activeQuestion?.level) === lower(level) &&
+    lower(activeQuestion?.problem) === lower(name);
 
-    fetchData();
-  }, []);
+  const renderProblems = (year, phase, level, problems) =>
+    problems.map((problem) => (
+      <ItemSideBar
+        key={problem.name}
+        label={capitalize(problem.name)}
+        suffix={problem.available ? "" : "*"}
+        isSelected={isActive(year, phase, level, problem.name)}
+        onSelect={() =>
+          onQuestionSelect({
+            year,
+            phase: capitalize(phase),
+            level: capitalize(level),
+            problem: capitalize(problem.name),
+            flag: problem.available,
+            pdf: problem.pdf ?? "",
+          })
+        }
+      />
+    ));
 
   return (
     <div
@@ -60,13 +84,7 @@ export function ProblemsSidebar({
           >
             {!collapsed && (
               <Link to="/">
-                <FaCode
-                  className={
-                    !collapsed
-                      ? `size-12 cursor-pointer ms-2`
-                      : `size-12 cursor-pointer`
-                  }
-                />
+                <FaCode className="size-12 cursor-pointer ms-2" />
               </Link>
             )}
 
@@ -93,7 +111,6 @@ export function ProblemsSidebar({
             <SearchFilter
               filters={filters}
               setFilters={setFilters}
-              setDataSidebar={setSearch}
               showSmallSearch={smallSearchOpen}
               setSmallFilterOpen={setSmallSearchOpen}
               collapsed={collapsed}
@@ -104,27 +121,65 @@ export function ProblemsSidebar({
 
         {!collapsed && (
           <>
-            <ul>
-              {visibleYears?.map((year) => {
-                return (
-                  <ItemSideBar
-                    key={year}
-                    text={year}
-                    nextCall="Phase"
-                    search={search}
-                    selection={selection}
-                    setSelection={setSelection}
-                    onQuestionSelect={onQuestionSelect}
-                    activeQuestion={activeQuestion}
-                  />
-                );
-              })}
+            <ul key={treeKey}>
+              {visibleTree.map((year) => (
+                <ItemSideBar
+                  key={year.year}
+                  label={year.year}
+                  defaultOpen={searching}
+                >
+                  {year.phases.map((phase) => (
+                    <ItemSideBar
+                      key={phase.phase}
+                      label={getPhaseLabel(phase.phase)}
+                      defaultOpen={searching}
+                    >
+                      {isUniqueLevel(phase)
+                        ? renderProblems(
+                            year.year,
+                            phase.phase,
+                            "",
+                            phase.levels[0].problems,
+                          )
+                        : phase.levels.map((level) => (
+                            <ItemSideBar
+                              key={level.level}
+                              label={getLevelLabel(level.level)}
+                              defaultOpen={searching}
+                            >
+                              {renderProblems(
+                                year.year,
+                                phase.phase,
+                                level.level,
+                                level.problems,
+                              )}
+                            </ItemSideBar>
+                          ))}
+                    </ItemSideBar>
+                  ))}
+                </ItemSideBar>
+              ))}
             </ul>
-            {visibleYears?.length === 0 && (
+
+            {!tree && error && (
+              <div className="h-[75%] max-w-full flex flex-col justify-center items-center text-center px-4">
+                <IoIosWarning className="size-8 mb-4" />
+                <p className="font-semibold">
+                  Não foi possível carregar as questões
+                </p>
+                <button className="btn-info mt-4" onClick={refresh}>
+                  Tentar novamente
+                </button>
+              </div>
+            )}
+
+            {tree && visibleTree.length === 0 && (
               <div className="h-[75%] max-w-full flex flex-col justify-center items-center">
                 <IoIosWarning className="size-8 mb-4" />
                 <p className="font-semibold">Nenhum resultado encontrado</p>
-                <p className="font-semibold">Tente novamente em breve</p>
+                {searching && (
+                  <p className="font-semibold">Tente outros filtros</p>
+                )}
               </div>
             )}
           </>

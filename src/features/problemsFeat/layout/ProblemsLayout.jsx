@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { MdOutlineFileUpload } from "react-icons/md";
 import { IoIosWarning } from "react-icons/io";
-import { FaLaptopCode } from "react-icons/fa";
+import { FaLaptopCode, FaRegFilePdf } from "react-icons/fa";
 
 import {
   HeaderProblem,
@@ -18,10 +18,10 @@ import { Footer } from "@components/Footer";
 import { useFetch, useNotification } from "@hooks";
 
 export function ProblemsLayout({ selection, clearSelection }) {
-  const { year, level, phase, problem, flag } = selection;
+  const { year, level, phase, problem, flag, pdf } = selection;
   const storageKey =
-    year && level && phase && problem
-      ? `obi-code:${[year, level, phase, problem]
+    year && phase && problem
+      ? `obi-code:${[year, level ?? "", phase, problem]
           .map((value) => String(value).trim().toLowerCase())
           .join(":")}`
       : null;
@@ -38,7 +38,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
   const { post } = useFetch();
   const { showNotification } = useNotification();
 
-  const isEmptySelection = Object.values(selection).some((v) => v === "");
+  const isEmptySelection = !problem;
 
   const handleSetFile = (event) => {
     const selectedFile = event.target.files[0];
@@ -66,7 +66,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
     const body = {
       year: year.toLowerCase(),
       phase: phase.toLowerCase(),
-      level: level.toLowerCase(),
+      level: (level ?? "").toLowerCase(),
       name: problem.toLowerCase(),
       filename: submissionFileName,
       file: codeText,
@@ -127,6 +127,29 @@ export function ProblemsLayout({ selection, clearSelection }) {
             <div className="header-content">
               <h1 className="text-2xl">{problem}</h1>
               <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  {pdf ? (
+                    <a
+                      className="header-btn-submit"
+                      href={pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Abrir o PDF da prova no site da OBI"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </a>
+                  ) : (
+                    <button
+                      className="header-btn-submit"
+                      disabled
+                      title="O PDF da prova dessa questão não está disponível"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </button>
+                  )}
+                </div>
                 <div className="flex items-center gap-2">
                   <button
                     className="header-btn-submit"

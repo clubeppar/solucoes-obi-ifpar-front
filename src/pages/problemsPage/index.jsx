@@ -1,23 +1,17 @@
 import { useState } from "react";
 
 import { Topbar } from "@components/Topbar";
-import { Footer } from "@components/Footer";
 
 import { ProblemsLayout, ProblemsSidebar } from "@feats/problemsFeat";
 
 export function ProblemsPage() {
-  const [selection, setSelection] = useState({
-    year: null,
-    phase: null,
-    level: null,
-  });
-
   const [mainSelection, setMainSelection] = useState({
     year: "",
     phase: "",
     level: "",
     problem: "",
     flag: "",
+    pdf: "",
   });
 
   const handleClearSelection = () => {
@@ -27,14 +21,13 @@ export function ProblemsPage() {
       level: "",
       problem: "",
       flag: "",
+      pdf: "",
     });
   };
 
   return (
     <div className="grid-layout">
       <ProblemsSidebar
-        selection={selection}
-        setSelection={setSelection}
         onQuestionSelect={setMainSelection}
         activeQuestion={mainSelection}
       />
