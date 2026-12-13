@@ -2,23 +2,21 @@ import { useEffect, useRef, useState } from "react";
 
 import { CiFilter, CiSearch } from "react-icons/ci";
 
-import { useFetch } from "@hooks";
-
 import { ModalFilter } from "./ModalFilter";
+
 /**
  * SearchFilter component is responsible for rendering the search input and filter button.
+ * The filtering itself happens in the sidebar (over the tree already loaded),
+ * so every change is applied right away, without requests.
  */
 export function SearchFilter({
   filters,
   setFilters,
-  setDataSidebar,
   showSmallSearch,
   setSmallFilterOpen,
   collapsed,
   setCollapsed,
 }) {
-  const { get } = useFetch();
-
   const [isOpenFilter, setIsOpenFilter] = useState(false);
 
   const [draftFilters, setDraftFilters] = useState({
@@ -27,82 +25,43 @@ export function SearchFilter({
     level: "",
   });
 
-  async function getSearchFilterAPI(currentFilters) {
-    const queryParams = [];
-
-    // for each pair in the items (Object), add to the query if it is not null
-    Object.entries(currentFilters).forEach(([key, value]) => {
-      const valueNormalized =
-        key == "problem" ? value.trim().toLowerCase() : value;
-      if (valueNormalized) {
-        queryParams.push(
-          `${encodeURIComponent(key)}=${encodeURIComponent(valueNormalized)}`,
-        );
-      }
-    });
-
-    const url = "/search/?" + queryParams.join("&");
-
-    if (queryParams.length === 0) {
-      setDataSidebar(null);
-      return;
-    }
-
-    const data = await get(url);
-
-    if (!data) {
-      setDataSidebar(null);
-      return;
-    }
-
-    setDataSidebar(data);
-    if (collapsed) {
-      setSmallFilterOpen(false);
-      setCollapsed(false);
-    }
-  }
+  // in the collapsed sidebar the results only appear when it is expanded
+  const expandSidebar = () => {
+    if (!collapsed) return;
+    setSmallFilterOpen(false);
+    setCollapsed(false);
+  };
 
   const refTimer = useRef(null);
 
-  const clearSearchTimer = () => {
+  const clearExpandTimer = () => {
     if (refTimer.current) {
       clearTimeout(refTimer.current);
       refTimer.current = null;
     }
   };
 
-  const handleDebouncedSearch = (v) => {
-    const updatedFilters = {
-      ...filters,
-      problem: v,
-    };
+  const handleSearchChange = (value) => {
+    setFilters((prev) => ({ ...prev, problem: value }));
 
-    setFilters(updatedFilters);
-
-    clearSearchTimer();
-
-    refTimer.current = setTimeout(() => {
-      getSearchFilterAPI(updatedFilters);
-    }, 1200);
+    // collapsed: wait the user stop typing before expanding the sidebar
+    if (collapsed) {
+      clearExpandTimer();
+      refTimer.current = setTimeout(expandSidebar, 800);
+    }
   };
 
   const handleApplyFilters = (queryObject = null) => {
-    const nextFilters = queryObject
-      ? queryObject
-      : {
-          ...draftFilters,
-        };
+    const nextFilters = queryObject ? queryObject : { ...draftFilters };
 
-    const updatedFilters = {
-      ...filters,
+    setFilters((prev) => ({
+      ...prev,
       year: nextFilters.year || "",
       phase: nextFilters.phase || "",
       level: nextFilters.level || "",
-    };
-
-    setFilters(updatedFilters);
-    clearSearchTimer();
-    getSearchFilterAPI(updatedFilters);
+    }));
+    clearExpandTimer();
+    expandSidebar();
   };
 
   function getFilterPosition() {
@@ -117,7 +76,7 @@ export function SearchFilter({
 
   useEffect(() => {
     return () => {
-      clearSearchTimer();
+      clearExpandTimer();
     };
   }, []);
 
@@ -138,7 +97,7 @@ export function SearchFilter({
           draftFilters={draftFilters}
           setDraftFilters={setDraftFilters}
           handleGet={handleApplyFilters}
-          onCancelFilters={clearSearchTimer}
+          onCancelFilters={clearExpandTimer}
         />
       )}
 
@@ -150,7 +109,7 @@ export function SearchFilter({
             placeholder="Buscar questão..."
             className="h-9 w-full rounded-full border border-transparent bg-gray-900 pl-10 pr-3 text-sm text-gray-400 shadow-sm outline-none transition placeholder:text-stone-300/80 placeholder:hover:text-gray-200 hover:bg-gray-500 hover:text-gray-300"
             value={filters.problem}
-            onChange={(e) => handleDebouncedSearch(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
           />
         </div>
 
