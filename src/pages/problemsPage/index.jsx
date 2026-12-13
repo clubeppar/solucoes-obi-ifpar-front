@@ -11,6 +11,7 @@ export function ProblemsPage() {
     level: "",
     problem: "",
     flag: "",
+    pdf: "",
   });
 
   const handleClearSelection = () => {
@@ -20,6 +21,7 @@ export function ProblemsPage() {
       level: "",
       problem: "",
       flag: "",
+      pdf: "",
     });
   };
 

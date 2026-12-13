@@ -63,6 +63,7 @@ export function ProblemsSidebar({ onQuestionSelect, activeQuestion }) {
             level: capitalize(level),
             problem: capitalize(problem.name),
             flag: problem.available,
+            pdf: problem.pdf ?? "",
           })
         }
       />
