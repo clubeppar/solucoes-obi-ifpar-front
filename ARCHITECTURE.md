@@ -21,7 +21,8 @@ solucoes-obi-ifpar-front/
     │       │   ├── filter/
     │       │   ├── problem/
     │       │   └── sidebar/
-    │       └── layout/          # Layouts específicos da feature problems
+    │       ├── layout/          # Layouts específicos da feature problems
+    │       └── utils/           # Funções puras da feature (ex.: filtro da árvore de navegação)
     ├── hooks/                   # Hooks personalizados
     ├── pages/                   # Páginas mapeadas para rotas
     │   ├── adminPage/           # Área administrativa
