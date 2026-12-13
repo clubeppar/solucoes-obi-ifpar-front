@@ -3,6 +3,8 @@ import { useState } from "react";
 import { GoChevronDown } from "react-icons/go";
 import { IoCalendarOutline } from "react-icons/io5";
 
+import { getLevelLabel, getPhaseLabel } from "@feats/problemsFeat";
+
 export function ModalComponentFilter({
   title,
   value,
@@ -18,35 +20,6 @@ export function ModalComponentFilter({
     }
     setValue(v);
   };
-
-  let textExibit = "";
-
-  switch (value) {
-    case "0":
-      textExibit = "0";
-      break;
-    case "1":
-      textExibit = "1";
-      break;
-    case "2":
-      textExibit = "2";
-      break;
-    case "3":
-      textExibit = "3";
-      break;
-    case "cf":
-      textExibit = "Competição Feminina";
-      break;
-    case "j":
-      textExibit = "Júnior";
-      break;
-    case "s":
-      textExibit = "Sênior";
-      break;
-    case "u":
-      textExibit = "Univeritário";
-      break;
-  }
 
   return (
     <div className="px-5">
@@ -64,16 +37,12 @@ export function ModalComponentFilter({
         )}
         {title == "Fases" && (
           <span className="text-sm text-gray-400">
-            {value == ""
-              ? `Selecione uma Fase`
-              : `${value == "cf" ? `${textExibit}` : `Fase ${textExibit}`}`}
+            {value == "" ? `Selecione uma Fase` : getPhaseLabel(value)}
           </span>
         )}
         {title == "Níveis" && (
           <span className="text-sm text-gray-400">
-            {value == ""
-              ? `Selecione um Nível`
-              : `${["j", "s", "u"].includes(value) ? `Nível ${textExibit}` : `${textExibit}`}`}
+            {value == "" ? `Selecione um Nível` : getLevelLabel(value)}
           </span>
         )}
         <GoChevronDown

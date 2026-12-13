@@ -4,6 +4,8 @@ import { GoChevronDown } from "react-icons/go";
 
 import { useFetch } from "@hooks";
 
+import { getLevelLabel, getPhaseLabel } from "@feats/problemsFeat";
+
 export function ItemSideBar({
   text,
   textSuffix = "",
@@ -32,7 +34,6 @@ export function ItemSideBar({
   };
 
   let actualArray = [];
-  let prefixText = "";
   let nextURL = "";
   let nextStep = "";
 
@@ -54,32 +55,36 @@ export function ItemSideBar({
     case "Phase":
       actualArray = data?.fases;
       nextStep = "Levels";
-      prefixText = "";
       nextURL = `/nav/years/${currentYear}/phases`;
       break;
     case "Levels":
       if (isUniqueLevel) {
         actualArray = data?.questoes;
         nextStep = "Problem";
-        prefixText = "Fase ";
         nextURL = `/nav/years/${currentYear}/phases/${currentPhase}/levels`;
       } else {
         actualArray = data?.niveis;
         nextStep = "Questions";
-        prefixText = "Fase ";
         nextURL = `/nav/years/${currentYear}/phases/${currentPhase}/levels`;
       }
       break;
     case "Questions":
       actualArray = data?.questoes;
       nextStep = "Problem";
-      prefixText = "Nível ";
       nextURL = `/nav/years/${currentYear}/phases/${currentPhase}/levels/${currentLevel}/problems`;
       break;
     default:
       nextStep = null;
       break;
   }
+
+  // this item is a phase when it opens levels, and a level when it opens questions
+  const displayText =
+    nextCall === "Levels"
+      ? getPhaseLabel(text)
+      : nextCall === "Questions"
+        ? getLevelLabel(text)
+        : handleCapitalize(text);
 
   const isSelected =
     nextStep === null &&
@@ -112,9 +117,8 @@ export function ItemSideBar({
     <li>
       <button
         className={
-          (isSelected
-            ? "sidebaritem-selected"
-            : "sidebaritem-item") + " cursor-pointer"
+          (isSelected ? "sidebaritem-selected" : "sidebaritem-item") +
+          " cursor-pointer"
         }
         onClick={() => {
           if (nextStep === null) {
@@ -150,7 +154,7 @@ export function ItemSideBar({
           }
         }}
       >
-        {prefixText + handleCapitalize(text) + textSuffix}
+        {displayText + textSuffix}
         {nextStep && (
           <GoChevronDown
             className={

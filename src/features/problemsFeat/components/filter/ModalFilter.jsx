@@ -1,6 +1,12 @@
 import { IoClose } from "react-icons/io5";
 
-import { yearList, phaseList, levelList } from "@feats/problemsFeat";
+import {
+  yearList,
+  phaseList,
+  levelList,
+  getLevelLabel,
+  getPhaseLabel,
+} from "@feats/problemsFeat";
 
 import { ModalComponentFilter } from "./ModalComponentFilter";
 
@@ -48,33 +54,6 @@ export function ModalFilter({
     },
   ];
 
-  let textExibitPhase = "";
-  let textExibitLevel = "";
-
-  switch (draftFilters.phase) {
-    case "cf":
-      textExibitPhase = "Comp. Fem";
-      break;
-    default:
-      textExibitPhase = draftFilters.phase;
-      break;
-  }
-
-  switch (draftFilters.level) {
-    case "j":
-      textExibitLevel = "N. Júnior";
-      break;
-    case "s":
-      textExibitLevel = "N. Sênior";
-      break;
-    case "u":
-      textExibitLevel = "N. Universitário";
-      break;
-    default:
-      textExibitLevel = draftFilters.level;
-      break;
-  }
-
   return (
     <div className="filtermodal-bg-container" onClick={onClose}>
       <div
@@ -92,16 +71,12 @@ export function ModalFilter({
               )}
               {draftFilters.phase && (
                 <p className="bg-blue-700 mx-1 sm:mx-2 px-2 py rounded-xl">
-                  {draftFilters.phase === "cf"
-                    ? `${textExibitPhase}`
-                    : `Fase ${textExibitPhase}`}
+                  {getPhaseLabel(draftFilters.phase, { short: true })}
                 </p>
               )}
               {draftFilters.level && (
                 <p className="bg-blue-700 mx-1 sm:mx-2 px-2 py rounded-xl">
-                  {!["j", "s", "u"].includes(draftFilters.level)
-                    ? `Nível ${textExibitLevel}`
-                    : `${textExibitLevel}`}
+                  {getLevelLabel(draftFilters.level, { short: true })}
                 </p>
               )}
             </div>
