@@ -20,10 +20,14 @@ export function LandingPage() {
   const { get } = useFetch();
 
   useEffect(() => {
+    // also "wakes up" the backend server while the user reads the page
     async function runAPI() {
-      const link = "/api/hello";
-      const data = await get(link, { skipLoading: true });
-      console.log(data.message);
+      try {
+        const data = await get("/api/hello", { skipLoading: true });
+        console.log(data?.message);
+      } catch {
+        console.warn("Backend indisponível no momento");
+      }
     }
 
     runAPI();

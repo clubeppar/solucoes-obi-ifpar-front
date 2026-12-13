@@ -113,8 +113,8 @@ export function ItemSideBar({
       <button
         className={
           (isSelected
-            ? "sidebaritem-selected light:bg-gray-500 light:text-white"
-            : "sidebaritem-item light:hover:bg-gray-400") + " cursor-pointer"
+            ? "sidebaritem-selected"
+            : "sidebaritem-item") + " cursor-pointer"
         }
         onClick={() => {
           if (nextStep === null) {

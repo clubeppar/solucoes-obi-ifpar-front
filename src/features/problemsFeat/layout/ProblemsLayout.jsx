@@ -15,7 +15,7 @@ import {
 
 import { Footer } from "@components/Footer";
 
-import { useFetch } from "@hooks";
+import { useFetch, useNotification } from "@hooks";
 
 export function ProblemsLayout({ selection, clearSelection }) {
   const { year, level, phase, problem, flag } = selection;
@@ -36,6 +36,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
   const [IDEOpen, setIDEOpen] = useState(false);
 
   const { post } = useFetch();
+  const { showNotification } = useNotification();
 
   const isEmptySelection = Object.values(selection).some((v) => v === "");
 
@@ -83,7 +84,14 @@ export function ProblemsLayout({ selection, clearSelection }) {
     } catch (err) {
       setSubtasks(null);
       setSubmitDataInfo(null);
-      setCompileError([err, submissionFileName]);
+
+      // 422: the code did not compile; anything else is a request/server error
+      if (err.status === 422) {
+        setCompileError([err, submissionFileName]);
+      } else {
+        setCompileError(null);
+        showNotification("error", err.message);
+      }
     }
     setIDEOpen(false);
   };
@@ -117,7 +125,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
 
           <div className="header-wrapper">
             <div className="header-content">
-              <h1 className="text-2xl light:text-black">{problem}</h1>
+              <h1 className="text-2xl">{problem}</h1>
               <div className="flex gap-2">
                 <div className="flex items-center gap-2">
                   <button
@@ -132,7 +140,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
                   <button
                     disabled={file == null || file.size / 1024 == 0 || !flag}
                     className="header-btn-submit"
-                    onClick={handleUpload}
+                    onClick={() => handleUpload()}
                   >
                     <MdOutlineFileUpload className="mr-1 w-6 h-6" />
                     Enviar questão
@@ -163,7 +171,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
           </div>
 
           {subtasks && (
-            <div className="">
+            <div>
               <div className="mx-6 my-4 space-y-1">
                 <h4 className="text-xl font-bold">Resultados</h4>
                 <p className="text-sm font-semibold text-gray-400">
@@ -194,6 +202,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
           problemName={problem.toLowerCase()}
           submitCode={handleUpload}
           storageKey={storageKey}
+          canSubmit={Boolean(flag)}
         />
       )}
     </div>

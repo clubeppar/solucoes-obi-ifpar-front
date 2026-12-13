@@ -1,12 +1,14 @@
 // name: nome que aparece no selector da página
 // editorLanguage: atributo que será usado no Editor do monaco
 // extension: extensão usada no nome do arquivo enviado pelo editor
+// defaultCode: função que recebe o nome da questão e retorna o código inicial
+//              (em Java a classe pública precisa ter o mesmo nome do arquivo)
 export const languageConfig = {
   c: {
     name: "C",
     editorLanguage: "c",
     extension: ".c",
-    defaultCode: `#include <stdio.h>
+    defaultCode: () => `#include <stdio.h>
 
 int main(void) {
 
@@ -17,7 +19,7 @@ int main(void) {
     name: "C++",
     editorLanguage: "cpp",
     extension: ".cpp",
-    defaultCode: `#include <bits/stdc++.h>
+    defaultCode: () => `#include <bits/stdc++.h>
 using namespace std;
 
 int main() {
@@ -29,7 +31,7 @@ int main() {
     name: "Python",
     editorLanguage: "python",
     extension: ".py",
-    defaultCode: `def main():
+    defaultCode: () => `def main():
     pass
 
 if __name__ == "__main__":
@@ -39,7 +41,7 @@ if __name__ == "__main__":
     name: "Java",
     editorLanguage: "java",
     extension: ".java",
-    defaultCode: `public class Main {
+    defaultCode: (problemName) => `public class ${problemName} {
   public static void main(String[] args) {
 
   }

@@ -8,7 +8,7 @@ export function Topbar({ collapsed }) {
     <header className="topbar-bg">
       {!collapsed ? (
         <Link to="/">
-          <FaCode className="ms-2 size-12 text-white light:text-black" />
+          <FaCode className="ms-2 size-12 text-white" />
         </Link>
       ) : (
         <span></span>
@@ -29,7 +29,7 @@ export function Topbar({ collapsed }) {
       <div className="ms-auto me-2 flex gap-5">
         <Link
           className="topbar-icons"
-          to="https://github.com/G-Aleixo/solucoes-obi-ifpar"
+          to="https://github.com/clubeppar"
           target="_blank"
         >
           <FaGithub className="size-10" />

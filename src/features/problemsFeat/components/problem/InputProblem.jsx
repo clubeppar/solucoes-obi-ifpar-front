@@ -16,9 +16,9 @@ export function InputProblem({
   const { showNotification } = useNotification();
 
   useEffect(() => {
-    // file is null and inputRef is previous value: clears the value
-    if (!file && inputRef.current) {
-      inputRef.current.value = "";
+    // file is null: clears the input value (if it is already mounted)
+    if (!file) {
+      if (inputRef.current) inputRef.current.value = "";
       return;
     }
 
@@ -55,22 +55,22 @@ export function InputProblem({
         {!fileName ? (
           <>
             <FaCloudUploadAlt className="w-6 h-6" />
-            <h4 className="text-gray-300 light:text-gray-800">
-              <span className="font-bold text-white light:text-black">
+            <h4 className="text-gray-300">
+              <span className="font-bold text-white">
                 Click to upload{" "}
               </span>
               or drag and drop
             </h4>
-            <h5 className="text-xs text-gray-300 light:text-gray-800">
+            <h5 className="text-xs text-gray-300">
               py, cpp, c or java
             </h5>
           </>
         ) : (
           <div className="w-full relative">
-            <h5 className="text-white light:text-black text-center">
+            <h5 className="text-white text-center">
               <p className="text-center">{fileName}</p>
             </h5>
-            <h6 className="text-gray-300 light:text-gray-800 text-center">
+            <h6 className="text-gray-300 text-center">
               {file ? `${(file.size / 1024).toFixed(2)} KB` : ""}
             </h6>
             <button
@@ -85,7 +85,7 @@ export function InputProblem({
             >
               <MdClose className="size-8 cursor-pointer hover:text-blue-600" />
             </button>
-            <p className="text-gray-400 light:text-gray-600 text-center">
+            <p className="text-gray-400 text-center">
               Clique para trocar o arquivo
             </p>
           </div>

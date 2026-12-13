@@ -1,0 +1,10 @@
+# Normaliza quebras de linha: LF no repositório, conversão automática no checkout
+* text=auto
+
+# Binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text

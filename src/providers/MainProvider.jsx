@@ -1,15 +1,9 @@
-import {
-  ThemeProvider,
-  LoadingProvider,
-  NotificationProvider,
-} from "./index.js";
+import { LoadingProvider, NotificationProvider } from "./index.js";
 
 export function MainProvider({ children }) {
   return (
-    <ThemeProvider>
-      <LoadingProvider>
-        <NotificationProvider>{children}</NotificationProvider>
-      </LoadingProvider>
-    </ThemeProvider>
+    <LoadingProvider>
+      <NotificationProvider>{children}</NotificationProvider>
+    </LoadingProvider>
   );
 }

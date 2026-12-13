@@ -39,7 +39,9 @@ export function useFetch() {
         }
 
         if (!response.ok) {
-          const error = new Error(data?.error || "Request error");
+          const error = new Error(
+            data?.error || data?.message || "Erro na requisição",
+          );
           error.status = response.status;
           throw error;
         }

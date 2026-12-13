@@ -9,13 +9,19 @@ import { languageConfig } from "./constants";
 
 // * O nome do arquivo deve ser o nome da questão . a extensão; por exemplo: "jogo.cpp" ou "arara.java"
 
-export function Ide({ closeIDE, problemName, submitCode, storageKey }) {
+export function Ide({
+  closeIDE,
+  problemName,
+  submitCode,
+  storageKey,
+  canSubmit = true,
+}) {
   const [selectedLanguage, setSelectedLanguage] = useState("cpp");
   const [codeByLanguage, setCodeByLanguage] = useState(() => {
     const defaults = Object.fromEntries(
       Object.entries(languageConfig).map(([language, config]) => [
         language,
-        config.defaultCode,
+        config.defaultCode(problemName),
       ]),
     );
 
@@ -28,7 +34,7 @@ export function Ide({ closeIDE, problemName, submitCode, storageKey }) {
           language,
           typeof storedCode[language] === "string"
             ? storedCode[language]
-            : config.defaultCode,
+            : config.defaultCode(problemName),
         ]),
       );
     } catch {
@@ -53,6 +59,7 @@ export function Ide({ closeIDE, problemName, submitCode, storageKey }) {
   };
 
   function onSubmit() {
+    if (!canSubmit) return;
     submitCode({
       filename: `${problemName}${currentLanguage.extension}`,
       file: code,
@@ -71,7 +78,16 @@ export function Ide({ closeIDE, problemName, submitCode, storageKey }) {
               <h2 className="text-lg font-semibold text-white">
                 Editor de Código
               </h2>
-              <button className="header-btn-submit" onClick={onSubmit}>
+              <button
+                className="header-btn-submit"
+                onClick={onSubmit}
+                disabled={!canSubmit}
+                title={
+                  canSubmit
+                    ? undefined
+                    : "O gabarito desse problema não é disponibilizado"
+                }
+              >
                 Enviar questão
               </button>
               <button

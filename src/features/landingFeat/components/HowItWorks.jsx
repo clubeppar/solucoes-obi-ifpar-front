@@ -30,30 +30,30 @@ const rightSteps = [
 
 export function HowItWorks() {
   return (
-    <div className="flex items-center justify-center flex-col mb-12 mt-10 light:text-black">
+    <div className="flex items-center justify-center flex-col mb-12 mt-10">
       <h2 className="text-3xl font-bold m-5 mb-10">Como Funciona</h2>
       <div className="grid grid-cols-13 w-3/4">
         <div className="col-span-6 grid grid-rows-4 items-center justify-items-end text-end">
           <div className="min-w-fit">
             <h3 className="font-semibold text-lg">{leftSteps[0].title}</h3>
-            <p className="text-white light:text-gray-800 text-balance">
+            <p className="text-white text-balance">
               {leftSteps[0].description}
             </p>
           </div>
 
-          <div className="bg-gray-800 light:bg-gray-300 rounded-lg border border-blue-600 light:border-blue-500 w-fit h-fit p-1 mr-2">
-            <FaBug className="text-blue-600 light:text-blue-500 w-8 h-8" />
+          <div className="bg-gray-800 rounded-lg border border-blue-600 w-fit h-fit p-1 mr-2">
+            <FaBug className="text-blue-600 w-8 h-8" />
           </div>
 
           <div className="min-w-fit">
             <h3 className="font-semibold text-lg">{leftSteps[1].title}</h3>
-            <p className="text-white light:text-gray-800 text-balance">
+            <p className="text-white text-balance">
               {leftSteps[1].description}
             </p>
           </div>
 
-          <div className="bg-gray-800 light:bg-gray-300 rounded-lg border border-blue-600 light:border-blue-500 w-fit h-fit p-0.5 mr-2">
-            <MdOutlineFileUpload className="text-blue-600 light:text-blue-500 w-9 h-9" />
+          <div className="bg-gray-800 rounded-lg border border-blue-600 w-fit h-fit p-0.5 mr-2">
+            <MdOutlineFileUpload className="text-blue-600 w-9 h-9" />
           </div>
         </div>
 
@@ -70,24 +70,24 @@ export function HowItWorks() {
         </div>
 
         <div className="col-span-6 grid grid-rows-4 items-center justify-items-start">
-          <div className="bg-gray-800 light:bg-gray-300 rounded-lg border border-blue-600 light:border-blue-500 w-fit h-fit p-0.5 mr-2">
-            <AiOutlineExperiment className="text-blue-600 light:text-blue-500 w-9 h-9" />
+          <div className="bg-gray-800 rounded-lg border border-blue-600 w-fit h-fit p-0.5 mr-2">
+            <AiOutlineExperiment className="text-blue-600 w-9 h-9" />
           </div>
 
           <div className="min-w-fit">
             <h3 className="font-semibold text-lg">{rightSteps[0].title}</h3>
-            <p className="text-white light:text-gray-800 text-balance">
+            <p className="text-white text-balance">
               {rightSteps[0].description}
             </p>
           </div>
 
-          <div className="bg-gray-800 light:bg-gray-300 rounded-lg border border-blue-600 light:border-blue-500 w-fit h-fit p-1 mr-2">
-            <FaCheckCircle className="text-blue-600 light:text-blue-500 w-8 h-8" />
+          <div className="bg-gray-800 rounded-lg border border-blue-600 w-fit h-fit p-1 mr-2">
+            <FaCheckCircle className="text-blue-600 w-8 h-8" />
           </div>
 
           <div className="min-w-fit">
             <h3 className="font-semibold text-lg">{rightSteps[1].title}</h3>
-            <p className="text-white light:text-gray-800 text-balance">
+            <p className="text-white text-balance">
               {rightSteps[1].description}
             </p>
           </div>
