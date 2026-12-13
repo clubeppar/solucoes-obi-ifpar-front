@@ -13,4 +13,5 @@ export * from "./components/problem/results/ModalIO";
 export * from "./components/sidebar/ItemSideBar";
 export * from "./layout/ProblemsSidebar";
 export * from "./layout/ProblemsLayout";
+export * from "./utils/navTree";
 export * from "./constants";

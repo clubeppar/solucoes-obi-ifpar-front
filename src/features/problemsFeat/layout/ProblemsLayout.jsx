@@ -20,8 +20,8 @@ import { useFetch, useNotification } from "@hooks";
 export function ProblemsLayout({ selection, clearSelection }) {
   const { year, level, phase, problem, flag } = selection;
   const storageKey =
-    year && level && phase && problem
-      ? `obi-code:${[year, level, phase, problem]
+    year && phase && problem
+      ? `obi-code:${[year, level ?? "", phase, problem]
           .map((value) => String(value).trim().toLowerCase())
           .join(":")}`
       : null;
@@ -38,7 +38,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
   const { post } = useFetch();
   const { showNotification } = useNotification();
 
-  const isEmptySelection = Object.values(selection).some((v) => v === "");
+  const isEmptySelection = !problem;
 
   const handleSetFile = (event) => {
     const selectedFile = event.target.files[0];
@@ -66,7 +66,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
     const body = {
       year: year.toLowerCase(),
       phase: phase.toLowerCase(),
-      level: level.toLowerCase(),
+      level: (level ?? "").toLowerCase(),
       name: problem.toLowerCase(),
       filename: submissionFileName,
       file: codeText,
