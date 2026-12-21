@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { MdOutlineFileUpload } from "react-icons/md";
 import { IoIosWarning } from "react-icons/io";
-import { FaLaptopCode } from "react-icons/fa";
+import { FaLaptopCode, FaRegFilePdf } from "react-icons/fa";
 
 import {
   HeaderProblem,
@@ -18,7 +18,7 @@ import { Footer } from "@components/Footer";
 import { useFetch, useNotification } from "@hooks";
 
 export function ProblemsLayout({ selection, clearSelection }) {
-  const { year, level, phase, problem, flag } = selection;
+  const { year, level, phase, problem, flag, pdf } = selection;
   const storageKey =
     year && phase && problem
       ? `obi-code:${[year, level ?? "", phase, problem]
@@ -127,6 +127,29 @@ export function ProblemsLayout({ selection, clearSelection }) {
             <div className="header-content">
               <h1 className="text-2xl">{problem}</h1>
               <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  {pdf ? (
+                    <a
+                      className="header-btn-submit"
+                      href={pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Abrir o PDF da prova no site da OBI"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </a>
+                  ) : (
+                    <button
+                      className="header-btn-submit"
+                      disabled
+                      title="O PDF da prova dessa questão não está disponível"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </button>
+                  )}
+                </div>
                 <div className="flex items-center gap-2">
                   <button
                     className="header-btn-submit"
