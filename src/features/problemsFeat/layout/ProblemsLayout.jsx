@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { MdOutlineFileUpload } from "react-icons/md";
 import { IoIosWarning } from "react-icons/io";
@@ -11,6 +11,8 @@ import {
   EmptySelectionProblem,
   CompileError,
   Ide,
+  hasSavedCode,
+  subscribeSavedCode,
 } from "@feats/problemsFeat";
 
 import { Footer } from "@components/Footer";
@@ -34,6 +36,11 @@ export function ProblemsLayout({ selection, clearSelection }) {
   const [compileError, setCompileError] = useState(null);
 
   const [IDEOpen, setIDEOpen] = useState(false);
+
+  // the code lives in localStorage (outside React): re-read whenever it changes
+  const ideHasCode = useSyncExternalStore(subscribeSavedCode, () =>
+    hasSavedCode(storageKey),
+  );
 
   const { post } = useFetch();
   const { showNotification } = useNotification();
@@ -156,7 +163,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
                     onClick={() => setIDEOpen(true)}
                   >
                     <FaLaptopCode className="mr-1 w-6 h-6" />
-                    Abrir IDE
+                    {ideHasCode ? "Continuar na IDE" : "Abrir IDE"}
                   </button>
                 </div>
                 <div className="flex items-center gap-2">

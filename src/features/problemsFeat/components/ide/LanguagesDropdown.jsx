@@ -13,7 +13,7 @@ export function LanguagesDropdown({ selectedLanguage, arrayValues, onSelect }) {
   };
 
   return (
-    <div className="px-5">
+    <div className="relative px-5">
       <button
         type="button"
         className="flex w-full justify-between cursor-pointer gap-3 my-2 p-2 rounded-xl border border-gray-700  hover:bg-gray-600"
