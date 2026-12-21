@@ -12,6 +12,9 @@ solucoes-obi-ifpar-front/
     │   ├── layout/             # Componentes de layout
     │   └── ui/                 # Componentes de interface (botões, inputs, modais, etc.)
     ├── features/               # Funcionalidades organizadas por domínio
+    │   ├── adminFeat/          # Login e painel administrativo
+    │   │   └── components/
+    │   │       └── cards/      # Uma ação do painel por card
     │   ├── creditsFeat/        # Funcionalidade de créditos
     │   │   └── components/     # Componentes específicos
     │   ├── landingFeat/        # Funcionalidade da landing page

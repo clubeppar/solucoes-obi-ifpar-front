@@ -64,6 +64,15 @@ function loadTree(get, { force = false } = {}) {
 }
 
 /**
+ * Makes the next `useNavTree` (e.g. the next visit to the problems page) ask
+ * the backend again, instead of waiting for the next visit to the site.
+ * Called after the admin changes the questions.
+ */
+export function invalidateNavTree() {
+  revalidated = false;
+}
+
+/**
  * Returns the whole navigation tree (years > phases > levels > problems).
  *
  * The tree is saved in localStorage with its version. When there is a saved
