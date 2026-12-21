@@ -1,6 +1,8 @@
 export * from "./components/filter/ModalComponentFilter";
 export * from "./components/filter/ModalFilter";
 export * from "./components/filter/SearchFilter";
+export * from "./components/ide/Ide";
+export * from "./components/ide/codeStorage";
 export * from "./components/problem/EmptySelectionProblem";
 export * from "./components/problem/HeaderProblem";
 export * from "./components/problem/InputProblem";
@@ -12,4 +14,5 @@ export * from "./components/problem/results/ModalIO";
 export * from "./components/sidebar/ItemSideBar";
 export * from "./layout/ProblemsSidebar";
 export * from "./layout/ProblemsLayout";
+export * from "./utils/navTree";
 export * from "./constants";

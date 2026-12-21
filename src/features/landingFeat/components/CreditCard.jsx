@@ -2,15 +2,15 @@ import { FaGithub } from "react-icons/fa";
 
 export function CreditCard({ name, role, image, github }) {
   return (
-    <div className="bg-gray-900 rounded-3xl flex flex-col items-center px-11 py-8 gap-4 light:bg-slate-300 box-border">
-      <div className="w-28 h-28 rounded-full overflow-hidden border-0 border-slate-600 light:border-slate-300">
+    <div className="bg-gray-900 rounded-3xl flex flex-col items-center px-11 py-8 gap-4 box-border">
+      <div className="w-28 h-28 rounded-full overflow-hidden border-0 border-slate-600">
         <img src={image} alt={name} />
       </div>
       <div className="text-center">
-        <h3 className="w-full font-bold text-white light:text-black whitespace-nowrap">
+        <h3 className="w-full font-bold text-white whitespace-nowrap">
           {name}
         </h3>
-        <p className="mb-2  font-semi-bold text-[#9CA3AF] light:text-[#5CA3AF] whitespace-nowrap">
+        <p className="mb-2  font-semi-bold text-[#9CA3AF] whitespace-nowrap">
           {role}
         </p>
       </div>

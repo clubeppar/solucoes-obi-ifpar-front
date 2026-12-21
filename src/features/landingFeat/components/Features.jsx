@@ -8,7 +8,7 @@ const featureItems = [
     description:
       "Explore a coleção completa de problemas da OBI e resolva desafios reais usados na competição.",
     iconPath: (
-      <MdOutlineArticle className="text-blue-600 light:text-blue-500 w-6 h-6" />
+      <MdOutlineArticle className="text-blue-600 w-6 h-6" />
     ),
   },
   {
@@ -16,7 +16,7 @@ const featureItems = [
     description:
       "Envie seu código e veja sua solução sendo avaliada automaticamente como em um juiz de competição.",
     iconPath: (
-      <LuDumbbell className="text-blue-600 light:text-blue-500 w-6 h-6" />
+      <LuDumbbell className="text-blue-600 w-6 h-6" />
     ),
   },
   {
@@ -24,17 +24,17 @@ const featureItems = [
     description:
       "Veja o resultado completo da execução do seu código, incluindo tempo de execução e uso de memória.",
     iconPath: (
-      <VscGraph className="text-blue-600 light:text-blue-500 w-6 h-6" />
+      <VscGraph className="text-blue-600 w-6 h-6" />
     ),
   },
 ];
 
 export function Features() {
   return (
-    <div className="feature-divider grid grid-cols-3 m-12 light:text-black">
+    <div className="feature-divider grid grid-cols-3 m-12">
       {featureItems.map((item) => (
         <div key={item.title} className="flex m-2">
-          <div className="bg-gray-800 rounded-lg border border-blue-600 light:border-blue-500 light:bg-gray-300 w-fit h-fit p-0.5 mr-2">
+          <div className="bg-gray-800 rounded-lg border border-blue-600 w-fit h-fit p-0.5 mr-2">
             {item.iconPath}
           </div>
           <div>

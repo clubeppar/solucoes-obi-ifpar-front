@@ -12,7 +12,7 @@ export function CreditsPage() {
         <Topbar collapsed={false} />
       </div>
 
-      <div className="col-span-full bg-slate-900 light:bg-white flex flex-col items-center justify-start text-white">
+      <div className="col-span-full bg-slate-900 flex flex-col items-center justify-start text-white">
         <div className="text-5xl font-bold text-center mt-16 mb-16">
           Contribuições
         </div>
@@ -26,8 +26,8 @@ export function CreditsPage() {
             />
           ))}
         </div>
-        <div className="bottom-0 bg-slate-900 w-full flex justify-center flex-col items-center light:bg-white">
-          <div className="p-1.5 w-fit mt-6 px-3 text-center text-[16px]/[24px] font-normal display-inline-block  border-2 border-gray-700 rounded-[20px]  light:text-black">
+        <div className="bottom-0 bg-slate-900 w-full flex justify-center flex-col items-center">
+          <div className="p-1.5 w-fit mt-6 px-3 text-center text-[16px]/[24px] font-normal display-inline-block  border-2 border-gray-700 rounded-[20px]">
             Feito por alunos, para alunos
           </div>
           <button className="mt-12 mb-12 bg-blue-600 pr-10 pl-10 pt-2.5 pb-2.5 rounded-lg text-[14px]/[20px] font-medium cursor-pointer transition hover:bg-gray-400">

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { MdOutlineFileUpload } from "react-icons/md";
 import { IoIosWarning } from "react-icons/io";
+import { FaLaptopCode, FaRegFilePdf } from "react-icons/fa";
 
 import {
   HeaderProblem,
@@ -9,14 +10,23 @@ import {
   ResultsProblem,
   EmptySelectionProblem,
   CompileError,
+  Ide,
+  hasSavedCode,
+  subscribeSavedCode,
 } from "@feats/problemsFeat";
 
 import { Footer } from "@components/Footer";
 
-import { useFetch } from "@hooks";
+import { useFetch, useNotification } from "@hooks";
 
 export function ProblemsLayout({ selection, clearSelection }) {
-  const { year, level, phase, problem, flag } = selection;
+  const { year, level, phase, problem, flag, pdf } = selection;
+  const storageKey =
+    year && phase && problem
+      ? `obi-code:${[year, level ?? "", phase, problem]
+          .map((value) => String(value).trim().toLowerCase())
+          .join(":")}`
+      : null;
 
   const [fileName, setFileName] = useState("");
   const [file, setFile] = useState(null);
@@ -25,9 +35,17 @@ export function ProblemsLayout({ selection, clearSelection }) {
   const [subtasks, setSubtasks] = useState(null);
   const [compileError, setCompileError] = useState(null);
 
-  const { post } = useFetch();
+  const [IDEOpen, setIDEOpen] = useState(false);
 
-  const isEmptySelection = Object.values(selection).some((v) => v === "");
+  // the code lives in localStorage (outside React): re-read whenever it changes
+  const ideHasCode = useSyncExternalStore(subscribeSavedCode, () =>
+    hasSavedCode(storageKey),
+  );
+
+  const { post } = useFetch();
+  const { showNotification } = useNotification();
+
+  const isEmptySelection = !problem;
 
   const handleSetFile = (event) => {
     const selectedFile = event.target.files[0];
@@ -41,14 +59,24 @@ export function ProblemsLayout({ selection, clearSelection }) {
     setFile(null);
   };
 
-  const handleUpload = async () => {
+  const handleUpload = async (editorSubmission = null) => {
+    const submissionFileName = editorSubmission?.filename ?? fileName;
+    const submissionFile = editorSubmission?.file ?? file;
+
+    if (!submissionFileName || submissionFile == null) return;
+
+    const codeText =
+      typeof submissionFile === "string"
+        ? submissionFile
+        : await submissionFile.text();
+
     const body = {
       year: year.toLowerCase(),
       phase: phase.toLowerCase(),
-      level: level.toLowerCase(),
+      level: (level ?? "").toLowerCase(),
       name: problem.toLowerCase(),
-      filename: fileName,
-      file: await file.text(),
+      filename: submissionFileName,
+      file: codeText,
     };
     try {
       const data = await post("/questions/validate", body);
@@ -63,8 +91,16 @@ export function ProblemsLayout({ selection, clearSelection }) {
     } catch (err) {
       setSubtasks(null);
       setSubmitDataInfo(null);
-      setCompileError([err, fileName]);
+
+      // 422: the code did not compile; anything else is a request/server error
+      if (err.status === 422) {
+        setCompileError([err, submissionFileName]);
+      } else {
+        setCompileError(null);
+        showNotification("error", err.message);
+      }
     }
+    setIDEOpen(false);
   };
 
   useEffect(() => {
@@ -96,16 +132,50 @@ export function ProblemsLayout({ selection, clearSelection }) {
 
           <div className="header-wrapper">
             <div className="header-content">
-              <h1 className="text-2xl light:text-black">{problem}</h1>
-              <div className="flex items-center gap-2">
-                <button
-                  disabled={file == null || file.size / 1024 == 0 || !flag}
-                  className="header-btn-submit"
-                  onClick={handleUpload}
-                >
-                  <MdOutlineFileUpload className="mr-1 w-6 h-6" />
-                  Enviar questão
-                </button>
+              <h1 className="text-2xl">{problem}</h1>
+              <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  {pdf ? (
+                    <a
+                      className="header-btn-submit"
+                      href={pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Abrir o PDF da prova no site da OBI"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </a>
+                  ) : (
+                    <button
+                      className="header-btn-submit"
+                      disabled
+                      title="O PDF da prova dessa questão não está disponível"
+                    >
+                      <FaRegFilePdf className="mr-1 w-6 h-6" />
+                      Ver prova
+                    </button>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    className="header-btn-submit"
+                    onClick={() => setIDEOpen(true)}
+                  >
+                    <FaLaptopCode className="mr-1 w-6 h-6" />
+                    {ideHasCode ? "Continuar na IDE" : "Abrir IDE"}
+                  </button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    disabled={file == null || file.size / 1024 == 0 || !flag}
+                    className="header-btn-submit"
+                    onClick={() => handleUpload()}
+                  >
+                    <MdOutlineFileUpload className="mr-1 w-6 h-6" />
+                    Enviar questão
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -131,7 +201,7 @@ export function ProblemsLayout({ selection, clearSelection }) {
           </div>
 
           {subtasks && (
-            <div className="">
+            <div>
               <div className="mx-6 my-4 space-y-1">
                 <h4 className="text-xl font-bold">Resultados</h4>
                 <p className="text-sm font-semibold text-gray-400">
@@ -155,6 +225,16 @@ export function ProblemsLayout({ selection, clearSelection }) {
       <div className="col-span-full mt-auto">
         <Footer />
       </div>
+
+      {IDEOpen && (
+        <Ide
+          closeIDE={() => setIDEOpen(false)}
+          problemName={problem.toLowerCase()}
+          submitCode={handleUpload}
+          storageKey={storageKey}
+          canSubmit={Boolean(flag)}
+        />
+      )}
     </div>
   );
 }
