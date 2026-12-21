@@ -15,20 +15,21 @@ export function useFetch() {
 
   const request = useCallback(
     async (url, options = {}) => {
-      const { skipLoading = false, ...fetchOptions } = options;
+      const { skipLoading = false, headers = {}, ...fetchOptions } = options;
 
       if (!skipLoading) startLoading();
       setError(null);
 
       try {
+        // headers is taken out of the options so it is merged (not replaced)
         const response = await fetch(API_URL + url, {
+          ...fetchOptions,
           headers: {
             ...(fetchOptions.body instanceof FormData
               ? {}
               : { "Content-Type": "application/json" }),
-            ...fetchOptions.headers,
+            ...headers,
           },
-          ...fetchOptions,
         });
 
         let data = null;
@@ -43,6 +44,7 @@ export function useFetch() {
             data?.error || data?.message || "Erro na requisição",
           );
           error.status = response.status;
+          error.data = data; // full response body (e.g. the running job of a 409)
           throw error;
         }
 
@@ -64,10 +66,11 @@ export function useFetch() {
   const get = useCallback((url, options) => request(url, options), [request]);
 
   const post = useCallback(
-    (url, body) =>
+    (url, body, options = {}) =>
       request(url, {
+        ...options,
         method: "POST",
-        body: JSON.stringify(body),
+        body: JSON.stringify(body ?? {}),
       }),
     [request],
   );
