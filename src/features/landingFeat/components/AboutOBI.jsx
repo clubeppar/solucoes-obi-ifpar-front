@@ -1,5 +1,7 @@
 import { BiWorld } from "react-icons/bi";
 
+import obiLogo from "@images/others/OBI_logo.png";
+
 export function AboutOBI() {
   return (
     <div className="about-container">
@@ -9,17 +11,17 @@ export function AboutOBI() {
       </div>
 
       <div className="mt-9">
-        <img src="src/assets/images/others/OBI_logo.png" alt="Logo da OBI"></img>
+        <img src={obiLogo} alt="Logo da OBI"></img>
       </div>
 
       <div className="mt-9 flex flex-col items-center">
         <h2 className="text-3xl font-bold mb-2 text-center">
-          <span className="text-blue-500">A Principal Olimpíada</span>
-          {" "}de Programação do Brasil
+          <span className="text-blue-500">A Principal Olimpíada</span> de
+          Programação do Brasil
         </h2>
         <p className="text-center w-2/3">
-          A plataforma reúne questões da Olimpíada Brasileira de Informática em um
-          ambiente onde estudantes podem resolver desafios e testar
+          A plataforma reúne questões da Olimpíada Brasileira de Informática em
+          um ambiente onde estudantes podem resolver desafios e testar
           automaticamente suas soluções. Basta escolher um problema, enviar seu
           código e receber o resultado da execução com informações detalhadas
           sobre os testes.
