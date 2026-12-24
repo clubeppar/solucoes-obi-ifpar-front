@@ -2,9 +2,12 @@ import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 
 import { GoSidebarExpand } from "react-icons/go";
-import { FaCode } from "react-icons/fa6";
 import { IoIosWarning } from "react-icons/io";
 import { CiSearch } from "react-icons/ci";
+
+import capivara_lago from "@images/others/capivara_lago.svg";
+
+import { Logo } from "@ui/Logo";
 
 import { useNavTree } from "@hooks";
 
@@ -78,13 +81,13 @@ export function ProblemsSidebar({ onQuestionSelect, activeQuestion }) {
           <div
             className={
               !collapsed
-                ? `flex justify-between pt-2 items-center`
+                ? `flex justify-between pt-3 pb-1 items-center`
                 : `flex flex-col items-center pt-2 mx-1 gap-y-2 `
             }
           >
             {!collapsed && (
-              <Link to="/">
-                <FaCode className="size-12 cursor-pointer ms-2" />
+              <Link className="topbar-icons ms-2" to="/">
+                <Logo className="size-10" />
               </Link>
             )}
 
@@ -175,7 +178,11 @@ export function ProblemsSidebar({ onQuestionSelect, activeQuestion }) {
 
             {tree && visibleTree.length === 0 && (
               <div className="h-[75%] max-w-full flex flex-col justify-center items-center">
-                <IoIosWarning className="size-8 mb-4" />
+                <img
+                  src={capivara_lago}
+                  alt="Capivara descansando em um lago"
+                  className="w-44 mb-4"
+                />
                 <p className="font-semibold">Nenhum resultado encontrado</p>
                 {searching && (
                   <p className="font-semibold">Tente outros filtros</p>
