@@ -1,14 +1,15 @@
 import { Link } from "react-router-dom";
 
 import { FaGithub } from "react-icons/fa";
-import { FaCode } from "react-icons/fa6";
+
+import { Logo } from "@ui/Logo";
 
 export function Topbar({ collapsed }) {
   return (
     <header className="topbar-bg">
       {!collapsed ? (
-        <Link to="/">
-          <FaCode className="ms-2 size-12 text-white" />
+        <Link className="topbar-icons ms-2" to="/">
+          <Logo className="size-10" />
         </Link>
       ) : (
         <span></span>
