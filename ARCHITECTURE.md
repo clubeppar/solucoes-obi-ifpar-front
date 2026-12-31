@@ -2,6 +2,7 @@
 
 ```text
 solucoes-obi-ifpar-front/
+├── public/                     # Arquivos copiados sem alteração para o site (favicon)
 └── src/                        # Código-fonte da aplicação
     ├── app/                    # Inicialização e configurações globais
     ├── assets/                 # Arquivos estáticos globais

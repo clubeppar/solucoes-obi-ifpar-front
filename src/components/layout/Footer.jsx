@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import { Logo } from "@ui/Logo";
+
 export function Footer({ onlyFooter = true }) {
   return (
     <div className="flex items-start justify-center bg-[#030712] flex-col">
@@ -8,25 +10,7 @@ export function Footer({ onlyFooter = true }) {
           <div className="flex gap-32">
             <div>
               <div className="flex gap-2 items-center my-2">
-                <svg
-                  width="32"
-                  height="24"
-                  viewBox="0 0 32 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="text-white"
-                >
-                  <path
-                    d="M10 2L2 12L10 22"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    d="M22 2L30 12L22 22"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                </svg>
+                <Logo className="size-10 shrink-0 text-white" />
                 <div className="text-2xl leading-8 font-bold text-white">
                   Soluções OBI
                 </div>
